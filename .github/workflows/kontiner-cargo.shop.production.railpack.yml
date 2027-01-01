@@ -1,0 +1,29 @@
+# Made by Kontiner Cargo. Changes in this file are lost when it is written again.
+name: Deploy shop/production/railpack
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # to prove to Kontiner Cargo which repository this is
+
+concurrency:
+  group: kontiner-cargo/shop/production/railpack/${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: kontiner/kontiner-cargo@375d7ebb59358b0d63c045374db23adfe05f6038
+        with:
+          cargo-url: "https://deploy.pinuspintar.com"
+          application: "shop/production/railpack"
+          directory: "."

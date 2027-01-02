@@ -1,0 +1,29 @@
+# Made by Kontiner Cargo. Changes in this file are lost when it is written again.
+name: Deploy trial/production/trial
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # to prove to Kontiner Cargo which repository this is
+
+concurrency:
+  group: kontiner-cargo/trial/production/trial/${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: kontiner/kontiner-cargo@4f8ad13be11a00e065487aacdd8acb16d25144e5
+        with:
+          cargo-url: "https://deploy.pinuspintar.com"
+          application: "trial/production/trial"
+          directory: "."
